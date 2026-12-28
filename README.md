@@ -1,23 +1,55 @@
 # Build a tiny local MCP server - verified tutorial project
 
-**Status:** REAL execution on Windows, 28 December 2026. All seven end-to-end subprocess tests passed (7.613 seconds). This is an original **test MCP client**, not an AI model and not an LLM-generated tool call. All records are invented demo fixtures. No API credentials, internet service, database, write operation, or LLM call is used during execution; package installation is the only network dependency.
+**Status:** REAL execution on Windows, 28 December 2026. All seven end-to-end subprocess tests passed (7.613 seconds). This is an original **test MCP client**, not an AI model and not an LLM-generated tool call. All records are invented demo fixtures. The demo tools never modify business records, contact an external service or call an LLM. They require no credentials or database. Cloning and dependency installation require network access; the local MCP run does not. The optional evidence-capture script writes only its local result files.
 
 ## Reproduce
 
 Python 3.11+ is required by the SDK. Verified with Python 3.12.10 on Windows and official **mcp==2.4.1**, PyPI release December 23, 2026 (MIT). Version 2 uses `MCPServer` and `Client`, NOT the removed v1 `mcp.server.fastmcp` import.
 
-PowerShell, from the cloned repository or extracted project directory:
+### Windows PowerShell (verified Python 3.12.10)
+
+Install Git and Python 3.12 if they are not already available. From a directory where you want to place a fresh copy, run each command in order:
 
 ```powershell
+git clone https://github.com/d7n98jhk52-debug/ai-automation-mcp-demo.git
+cd ai-automation-mcp-demo
 py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -c "from importlib.metadata import version; print(version('mcp'))"
 .\.venv\Scripts\python.exe client.py
 .\.venv\Scripts\python.exe -m unittest -v test_demo
 ```
 
-For the exact tested Windows dependency environment, install `requirements-lock-win.txt` instead of `requirements.txt`. On other platforms use their native virtual environment commands, then install `mcp==2.4.1`.
+The version check should print `2.4.1`. The client discovers `lookup_order` and `lookup_stock`, calls the tools with explicit JSON arguments and prints structured results. The test runner should report seven passing tests (`OK`). To recreate the exact tested Windows dependency environment rather than just pinning MCP itself, replace the install command with:
 
-Run `capture_evidence.py` with that Python interpreter to independently execute the client and tests, save true stdout/stderr and parse the actual JSON records into `demo_evidence.json`. It exits nonzero if either client or tests fail.
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements-lock-win.txt
+.\.venv\Scripts\python.exe -m pip check
+```
+
+No virtual environment activation or global package installation is necessary. For an extracted ZIP, skip the first two commands and run the rest from its project folder.
+
+### macOS/Linux (portable commands; only Windows was executed for this tutorial)
+
+```bash
+git clone https://github.com/d7n98jhk52-debug/ai-automation-mcp-demo.git
+cd ai-automation-mcp-demo
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python -c "from importlib.metadata import version; print(version('mcp'))"
+.venv/bin/python client.py
+.venv/bin/python -m unittest -v test_demo
+```
+
+Use Python 3.11 or newer. The exact Windows lock contains Windows-specific dependencies; use the portable `requirements.txt` on macOS/Linux.
+
+### Capture fresh run evidence (optional)
+
+```powershell
+.\.venv\Scripts\python.exe capture_evidence.py
+```
+
+On macOS/Linux, run `.venv/bin/python capture_evidence.py`. This independently executes the client and tests, saves local stdout/stderr, and parses the actual JSON records into `demo_evidence.json`. It exits nonzero if either client or tests fail.
 
 ## What happens
 
@@ -46,6 +78,6 @@ The seven tests open real independent stdio subprocess connections and do not im
 - [v1 to v2 migration](https://py.sdk.modelcontextprotocol.io/migration/).
 - [Model Context Protocol](https://modelcontextprotocol.io/).
 
-Code and synthetic fixtures authored for AI Automation Studio. No external proprietary source material or real customer information included. Dependency versions shown in the Windows lock file; package distribution is not included in the ZIP.
+Code and synthetic fixtures authored for AI Automation Studio. No external proprietary source material or real customer information included. Dependency versions are recorded in the Windows lock file; dependency packages themselves are not checked into this repository.
 
 **Demo label:** Actual local MCP test client | synthetic demo data | no model inference.
