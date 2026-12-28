@@ -1,10 +1,10 @@
 # Build a tiny local MCP server - verified tutorial project
 
-**Status:** REAL execution on Windows, 28 December 2026. All seven end-to-end subprocess tests passed (7.613 seconds). This is an original **test MCP client**, not an AI model and not an LLM-generated tool call. All records are invented demo fixtures. The demo tools never modify business records, contact an external service or call an LLM. They require no credentials or database. Cloning and dependency installation require network access; the local MCP run does not. The optional evidence-capture script writes only its local result files.
+**Status:** REAL executions on Windows and Linux, 28 December 2026. All seven end-to-end subprocess tests passed on Windows (7.613 seconds) and again from a fresh public Git clone on Linux (29.609 seconds). This is an original **test MCP client**, not an AI model and not an LLM-generated tool call. All records are invented demo fixtures. The demo tools never modify business records, contact an external service or call an LLM. They require no credentials or database. Cloning and dependency installation require network access; the local MCP run does not. The optional evidence-capture script writes only its local result files.
 
 ## Reproduce
 
-Python 3.11+ is required by the SDK. Verified with Python 3.12.10 on Windows and official **mcp==2.4.1**, PyPI release December 23, 2026 (MIT). Version 2 uses `MCPServer` and `Client`, NOT the removed v1 `mcp.server.fastmcp` import.
+Python 3.11+ is required by the SDK. Verified with Python 3.12.10 on Windows, Python 3.12.16 on Linux, and official **mcp==2.4.1**, PyPI release December 23, 2026 (MIT). Version 2 uses `MCPServer` and `Client`, NOT the removed v1 `mcp.server.fastmcp` import.
 
 ### Windows PowerShell (verified Python 3.12.10)
 
@@ -29,19 +29,22 @@ The version check should print `2.4.1`. The client discovers `lookup_order` and 
 
 No virtual environment activation or global package installation is necessary. For an extracted ZIP, skip the first two commands and run the rest from its project folder.
 
-### macOS/Linux (portable commands; only Windows was executed for this tutorial)
+### Linux (verified from a fresh public clone, Python 3.12.16)
 
 ```bash
-git clone https://github.com/d7n98jhk52-debug/ai-automation-mcp-demo.git
-cd ai-automation-mcp-demo
+git clone --depth 1 https://github.com/d7n98jhk52-debug/ai-automation-mcp-demo.git project
+cd project
 python3 -m venv .venv
-.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python -m pip --isolated install --index-url https://pypi.org/simple --no-input --disable-pip-version-check --progress-bar off -r requirements-lock-linux.txt
+.venv/bin/python -m pip check
 .venv/bin/python -c "from importlib.metadata import version; print(version('mcp'))"
 .venv/bin/python client.py
 .venv/bin/python -m unittest -v test_demo
 ```
 
-Use Python 3.11 or newer. The exact Windows lock contains Windows-specific dependencies; use the portable `requirements.txt` on macOS/Linux.
+The recorded Linux run tested source commit `41771216157f878803e6b0c8bc15405acb7ececc`, deriving its dependency lock with `grep -v '^pywin32==' requirements-lock-win.txt > ../requirements-lock-linux.txt` and installing from the official PyPI index. The checked-in `requirements-lock-linux.txt` reproduces the same pinned package list without that Windows-only dependency. The version check reported SDK 2.4.1; `pip check` reported `No broken requirements found.` The client produced the same structured results as on Windows and all seven tests passed. Python 3.11 or newer is supported by the SDK, but 3.12.16 is the version actually used in this Linux run.
+
+For macOS, use the same local virtual environment commands, but replace the install command with `.venv/bin/python -m pip install -r requirements.txt`. macOS was not independently tested.
 
 ### Capture fresh run evidence (optional)
 
@@ -67,7 +70,7 @@ These read-only functions are demonstrations of least privilege at the applicati
 
 ## Verification
 
-The seven tests open real independent stdio subprocess connections and do not import the server functions directly. They verify exact discovered tool names, required string inputs and structured output field definitions, correct known order and stock, explicit missing order and stock, and rejection of missing/incorrect argument types. Actual `test_results.txt`: **Ran 7 tests in 7.613s - OK**. Both processes exited 0 according to `execution_status.json`. The initial test harness mismanaged AnyIO's async cleanup scope; corrected tests open/close in the same coroutine. This was a harness issue, not a change to the server's business results.
+The seven tests open real independent stdio subprocess connections and do not import the server functions directly. They verify exact discovered tool names, required string inputs and structured output field definitions, correct known order and stock, explicit missing order and stock, and rejection of missing/incorrect argument types. Actual `test_results.txt`: **Ran 7 tests in 7.613s - OK**. Both original Windows processes exited 0 according to `execution_status.json`. The subsequent Linux verification used a fresh public clone and clean `.venv`, pinned Linux dependencies, and the same unchanged client/server/test files; seven tests passed in 29.609 seconds. The repository's checked-in `test_results.txt` and `demo_evidence.json` remain the genuine original Windows captures, not a Linux transcript. The initial test harness mismanaged AnyIO's async cleanup scope; corrected tests open/close in the same coroutine. This was a harness issue, not a change to the server's business results.
 
 ## Primary sources and SDK license
 
@@ -78,6 +81,6 @@ The seven tests open real independent stdio subprocess connections and do not im
 - [v1 to v2 migration](https://py.sdk.modelcontextprotocol.io/migration/).
 - [Model Context Protocol](https://modelcontextprotocol.io/).
 
-Code and synthetic fixtures authored for AI Automation Studio. No external proprietary source material or real customer information included. Dependency versions are recorded in the Windows lock file; dependency packages themselves are not checked into this repository.
+Code and synthetic fixtures authored for AI Automation Studio. No external proprietary source material or real customer information included. Dependency versions are recorded in the separate Windows and Linux lock files; dependency packages themselves are not checked into this repository.
 
 **Demo label:** Actual local MCP test client | synthetic demo data | no model inference.
