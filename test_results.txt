@@ -1,0 +1,14 @@
+test_exact_discovery_names_and_schemas (test_demo.DemoContractTests.test_exact_discovery_names_and_schemas) ... ok
+test_known_order (test_demo.DemoContractTests.test_known_order) ... ok
+test_known_stock (test_demo.DemoContractTests.test_known_stock) ... ok
+test_missing_argument_rejected (test_demo.DemoContractTests.test_missing_argument_rejected) ... Tool 'lookup_stock' rejected arguments: ['sku']
+ok
+test_missing_order (test_demo.DemoContractTests.test_missing_order) ... ok
+test_missing_stock (test_demo.DemoContractTests.test_missing_stock) ... ok
+test_wrong_argument_type_rejected (test_demo.DemoContractTests.test_wrong_argument_type_rejected) ... Tool 'lookup_order' rejected arguments: ['order_id']
+ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 7.613s
+
+OK

@@ -1,0 +1,48 @@
+{
+  "demo": "test MCP client; synthetic data; no LLM inference",
+  "mcp_sdk": "2.4.1",
+  "transport": "stdio",
+  "protocol_version": "2026-07-28",
+  "tools": [
+    "lookup_order",
+    "lookup_stock"
+  ]
+}
+{
+  "tool": "lookup_order",
+  "arguments": {
+    "order_id": "1042"
+  },
+  "structured_content": {
+    "order_id": "1042",
+    "found": true,
+    "status": "shipped",
+    "eta_days": 2
+  },
+  "is_error": false
+}
+{
+  "tool": "lookup_stock",
+  "arguments": {
+    "sku": "MCP-KIT"
+  },
+  "structured_content": {
+    "sku": "MCP-KIT",
+    "found": true,
+    "available": 7
+  },
+  "is_error": false
+}
+{
+  "tool": "lookup_order",
+  "arguments": {
+    "order_id": "9999"
+  },
+  "structured_content": {
+    "order_id": "9999",
+    "found": false,
+    "status": null,
+    "eta_days": null
+  },
+  "is_error": false
+}
