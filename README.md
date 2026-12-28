@@ -54,6 +54,32 @@ For macOS, use the same local virtual environment commands, but replace the inst
 
 On macOS/Linux, run `.venv/bin/python capture_evidence.py`. This independently executes the client and tests, saves local stdout/stderr, and parses the actual JSON records into `demo_evidence.json`. It exits nonzero if either client or tests fail.
 
+### Run the individual tutorial probes (optional)
+
+The recorded terminal replay used a small auxiliary test client, `live_probe.py`, to show discovery and each call separately. It uses the same canonical `client.connection()` and `server.py` as the ordinary client and tests. The helper is included here at the repository root; the recorded layout had it next to the cloned `project` folder, which is why the film commands show `../live_probe.py`. Only the relative import location was adapted for this repository.
+
+From this repository root, after installing the dependencies, run:
+
+```bash
+.venv/bin/python live_probe.py discovery
+.venv/bin/python live_probe.py order
+.venv/bin/python live_probe.py stock
+.venv/bin/python live_probe.py missing
+.venv/bin/python live_probe.py invalid
+.venv/bin/python live_probe.py missing_arg
+.venv/bin/python -m unittest -v test_demo
+```
+
+On Windows PowerShell, replace the interpreter `.venv/bin/python` with `.\.venv\Scripts\python.exe`. The first probe discovers the two tools. The next three call the real server with the synthetic values from the table below. The `invalid` probe sends an integer where a string is required; `missing_arg` omits a required argument. These display the SDK's real `is_error=true` validation response, unlike a valid but missing record (`found=false`, `is_error=false`). The probes deliberately print the response, including an expected validation error, rather than treating that displayed error as a process failure. Use the independent test suite to assert behavior and process success.
+
+The optional recording-privacy helper `safe_pty/sitecustomize.py` sets Python's `asyncio` logger level to ERROR, removing lower-severity asyncio logging, including slow-task diagnostics that can expose runtime paths. It does not modify tests, assertions, business results, server functions, or normal unittest output. The preferred normal test command above does not use this helper. The filmed test command used `PYTHONPATH=../safe_pty` because that helper was beside the clone; to reproduce the recording-only logging setting from the repository root on Linux:
+
+```bash
+PYTHONPATH=safe_pty .venv/bin/python -m unittest -v test_demo
+```
+
+Do not use the optional helper when debugging asyncio warnings. The film is an edited replay of genuine timed terminal execution, not a live model's response. Neither helper uses a real customer record, a credential, or an external API.
+
 ## What happens
 
 The server registers two type-hinted read-only tools. The independent Python client starts `server.py` in a separate process via the SDK's stdio transport. The SDK negotiates the protocol, exposes schemas and calls tools using explicit JSON arguments. The actual run negotiated protocol **2026-07-28**. No port or remote host is used. Returned Pydantic response models are serialized into structured results.
