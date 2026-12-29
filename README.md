@@ -1,5 +1,11 @@
 # Build a tiny local MCP server - verified tutorial project
 
+Companion project for **AI Automation Studio — BEYOND THE PROMPT, Field Notes (Episode 01)**.
+
+- [YouTube channel — AI Automation Studio](https://www.youtube.com/@AIAutomationLabTV)
+- [Watch the tutorial — Build Your First MCP Server in Python](https://youtu.be/jCUIEdXyBNo)
+- **License:** [MIT](LICENSE)
+
 **Status:** REAL executions on Windows and Linux, 28 December 2026. All seven end-to-end subprocess tests passed on Windows (7.613 seconds) and again from a fresh public Git clone on Linux (29.609 seconds). This is an original **test MCP client**, not an AI model and not an LLM-generated tool call. All records are invented demo fixtures. The demo tools never modify business records, contact an external service or call an LLM. They require no credentials or database. Cloning and dependency installation require network access; the local MCP run does not. The optional evidence-capture script writes only its local result files.
 
 ## Reproduce
@@ -108,5 +114,9 @@ The seven tests open real independent stdio subprocess connections and do not im
 - [Model Context Protocol](https://modelcontextprotocol.io/).
 
 Code and synthetic fixtures authored for AI Automation Studio. No external proprietary source material or real customer information included. Dependency versions are recorded in the separate Windows and Linux lock files; dependency packages themselves are not checked into this repository.
+
+## License
+
+This tutorial's source code and associated documentation are available under the [MIT License](LICENSE). Third-party dependencies retain their respective licenses.
 
 **Demo label:** Actual local MCP test client | synthetic demo data | no model inference.
