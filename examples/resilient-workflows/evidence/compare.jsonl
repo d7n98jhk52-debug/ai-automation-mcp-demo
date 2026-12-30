@@ -1,0 +1,17 @@
+{"case": "transient", "event": "comparison", "max_attempts": 1}
+{"case": "transient", "event": "session", "mcp_sdk": "2.4.1", "mode": "deterministic_test_client_no_llm", "protocol": "2026-07-28", "transport": "stdio"}
+{"attempt": 1, "case": "transient", "event": "attempt", "max_attempts": 1}
+{"attempt": 1, "case": "transient", "event": "result", "reason": "temporarily_unavailable"}
+{"attempt": 1, "case": "transient", "event": "stop", "reason": "retry_budget_exhausted"}
+{"attempts": 1, "case": "transient", "event": "final", "reason": "retry_budget_exhausted", "record": null, "status": "stopped"}
+{"case": "transient", "event": "comparison", "max_attempts": 3}
+{"case": "transient", "event": "session", "mcp_sdk": "2.4.1", "mode": "deterministic_test_client_no_llm", "protocol": "2026-07-28", "transport": "stdio"}
+{"attempt": 1, "case": "transient", "event": "attempt", "max_attempts": 3}
+{"attempt": 1, "case": "transient", "event": "result", "reason": "temporarily_unavailable"}
+{"attempt": 1, "case": "transient", "delay_ms": 100, "event": "backoff"}
+{"attempt": 2, "case": "transient", "event": "attempt", "max_attempts": 3}
+{"attempt": 2, "case": "transient", "event": "result", "reason": "temporarily_unavailable"}
+{"attempt": 2, "case": "transient", "delay_ms": 200, "event": "backoff"}
+{"attempt": 3, "case": "transient", "event": "attempt", "max_attempts": 3}
+{"attempt": 3, "case": "transient", "event": "result", "reason": "validated_record"}
+{"attempts": 3, "case": "transient", "event": "final", "reason": "validated_record", "record": {"eta_days": 2, "found": true, "order_id": "1042", "status": "shipped"}, "status": "success"}

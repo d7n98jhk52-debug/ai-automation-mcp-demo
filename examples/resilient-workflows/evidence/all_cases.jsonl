@@ -1,0 +1,50 @@
+{"case": "success", "event": "session", "mcp_sdk": "2.4.1", "mode": "deterministic_test_client_no_llm", "protocol": "2026-07-28", "transport": "stdio"}
+{"attempt": 1, "case": "success", "event": "attempt", "max_attempts": 3}
+{"attempt": 1, "case": "success", "event": "result", "reason": "validated_record"}
+{"attempts": 1, "case": "success", "event": "final", "reason": "validated_record", "record": {"eta_days": 2, "found": true, "order_id": "1042", "status": "shipped"}, "status": "success"}
+{"case": "missing", "event": "session", "mcp_sdk": "2.4.1", "mode": "deterministic_test_client_no_llm", "protocol": "2026-07-28", "transport": "stdio"}
+{"attempt": 1, "case": "missing", "event": "attempt", "max_attempts": 3}
+{"attempt": 1, "case": "missing", "event": "result", "reason": "not_found"}
+{"attempts": 1, "case": "missing", "event": "final", "reason": "not_found", "record": null, "status": "missing"}
+{"case": "invalid", "event": "session", "mcp_sdk": "2.4.1", "mode": "deterministic_test_client_no_llm", "protocol": "2026-07-28", "transport": "stdio"}
+{"attempt": 1, "case": "invalid", "event": "attempt", "max_attempts": 3}
+{"attempt": 1, "case": "invalid", "event": "result", "reason": "tool_error"}
+{"attempt": 1, "case": "invalid", "event": "stop", "reason": "tool_error"}
+{"attempts": 1, "case": "invalid", "event": "final", "reason": "tool_error", "record": null, "status": "stopped"}
+{"case": "transient", "event": "session", "mcp_sdk": "2.4.1", "mode": "deterministic_test_client_no_llm", "protocol": "2026-07-28", "transport": "stdio"}
+{"attempt": 1, "case": "transient", "event": "attempt", "max_attempts": 3}
+{"attempt": 1, "case": "transient", "event": "result", "reason": "temporarily_unavailable"}
+{"attempt": 1, "case": "transient", "delay_ms": 100, "event": "backoff"}
+{"attempt": 2, "case": "transient", "event": "attempt", "max_attempts": 3}
+{"attempt": 2, "case": "transient", "event": "result", "reason": "temporarily_unavailable"}
+{"attempt": 2, "case": "transient", "delay_ms": 200, "event": "backoff"}
+{"attempt": 3, "case": "transient", "event": "attempt", "max_attempts": 3}
+{"attempt": 3, "case": "transient", "event": "result", "reason": "validated_record"}
+{"attempts": 3, "case": "transient", "event": "final", "reason": "validated_record", "record": {"eta_days": 2, "found": true, "order_id": "1042", "status": "shipped"}, "status": "success"}
+{"case": "unavailable", "event": "session", "mcp_sdk": "2.4.1", "mode": "deterministic_test_client_no_llm", "protocol": "2026-07-28", "transport": "stdio"}
+{"attempt": 1, "case": "unavailable", "event": "attempt", "max_attempts": 3}
+{"attempt": 1, "case": "unavailable", "event": "result", "reason": "temporarily_unavailable"}
+{"attempt": 1, "case": "unavailable", "delay_ms": 100, "event": "backoff"}
+{"attempt": 2, "case": "unavailable", "event": "attempt", "max_attempts": 3}
+{"attempt": 2, "case": "unavailable", "event": "result", "reason": "temporarily_unavailable"}
+{"attempt": 2, "case": "unavailable", "delay_ms": 200, "event": "backoff"}
+{"attempt": 3, "case": "unavailable", "event": "attempt", "max_attempts": 3}
+{"attempt": 3, "case": "unavailable", "event": "result", "reason": "temporarily_unavailable"}
+{"attempt": 3, "case": "unavailable", "event": "stop", "reason": "retry_budget_exhausted"}
+{"attempts": 3, "case": "unavailable", "event": "final", "reason": "retry_budget_exhausted", "record": null, "status": "stopped"}
+{"case": "timeout", "event": "session", "mcp_sdk": "2.4.1", "mode": "deterministic_test_client_no_llm", "protocol": "2026-07-28", "transport": "stdio"}
+{"attempt": 1, "case": "timeout", "event": "attempt", "max_attempts": 3}
+{"attempt": 1, "case": "timeout", "event": "result", "reason": "timeout"}
+{"attempt": 1, "case": "timeout", "delay_ms": 100, "event": "backoff"}
+{"attempt": 2, "case": "timeout", "event": "attempt", "max_attempts": 3}
+{"attempt": 2, "case": "timeout", "event": "result", "reason": "timeout"}
+{"attempt": 2, "case": "timeout", "delay_ms": 200, "event": "backoff"}
+{"attempt": 3, "case": "timeout", "event": "attempt", "max_attempts": 3}
+{"attempt": 3, "case": "timeout", "event": "result", "reason": "timeout"}
+{"attempt": 3, "case": "timeout", "event": "stop", "reason": "retry_budget_exhausted"}
+{"attempts": 3, "case": "timeout", "event": "final", "reason": "retry_budget_exhausted", "record": null, "status": "stopped"}
+{"case": "malformed", "event": "session", "mcp_sdk": "2.4.1", "mode": "deterministic_test_client_no_llm", "protocol": "2026-07-28", "transport": "stdio"}
+{"attempt": 1, "case": "malformed", "event": "attempt", "max_attempts": 3}
+{"attempt": 1, "case": "malformed", "event": "result", "reason": "malformed_response"}
+{"attempt": 1, "case": "malformed", "event": "stop", "reason": "malformed_response"}
+{"attempts": 1, "case": "malformed", "event": "final", "reason": "malformed_response", "record": null, "status": "stopped"}

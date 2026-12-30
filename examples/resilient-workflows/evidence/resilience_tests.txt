@@ -1,0 +1,15 @@
+test_actual_timeout_is_bounded (test_resilience.ResilienceTests.test_actual_timeout_is_bounded) ... ok
+test_invalid_is_not_retried (test_resilience.ResilienceTests.test_invalid_is_not_retried) ... Tool 'lookup_order_lab' rejected arguments: ['order_id']
+ok
+test_malformed_is_not_retried (test_resilience.ResilienceTests.test_malformed_is_not_retried) ... ok
+test_missing_is_terminal_not_failure (test_resilience.ResilienceTests.test_missing_is_terminal_not_failure) ... ok
+test_one_attempt_comparison (test_resilience.ResilienceTests.test_one_attempt_comparison) ... ok
+test_success (test_resilience.ResilienceTests.test_success) ... ok
+test_transient_recovers_with_exponential_backoff (test_resilience.ResilienceTests.test_transient_recovers_with_exponential_backoff) ... ok
+test_unavailable_exhausts_retry_budget (test_resilience.ResilienceTests.test_unavailable_exhausts_retry_budget) ... ok
+test_unknown_or_mutating_tool_blocked_before_call (test_resilience.ResilienceTests.test_unknown_or_mutating_tool_blocked_before_call) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 7.106s
+
+OK
